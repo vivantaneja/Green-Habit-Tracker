@@ -18,17 +18,18 @@ export function SuggestionForm({ onSubmit, placeholder = 'Suggest a new habit or
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
       <input
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={placeholder}
-        className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+        aria-label="New suggestion"
+        className="min-w-0 sm:flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-base placeholder:text-slate-600 focus:border-primary-500"
       />
       <button
         type="submit"
-        className="rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
+        className="rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800 transition-colors"
       >
         Submit
       </button>

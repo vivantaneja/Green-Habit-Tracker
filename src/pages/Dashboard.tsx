@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Flame, Bottle, Leaf, Wind, CheckCircle2, CircleDollar } from '../components/Icons'
+import { Flame, Bottle, Leaf, Wind, CheckCircle2 } from '../components/Icons'
 import { useHabitLogs } from '../hooks/useHabitLogs'
 import { useReTurnLogs } from '../hooks/useReTurnLogs'
 import { useImpactTotals } from '../hooks/useImpactTotals'
@@ -63,69 +63,59 @@ export default function Dashboard() {
   )
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-7 sm:space-y-10">
       {/* Hero: dark teal, light green headline, geometric pattern */}
-      <section className="relative rounded-2xl bg-primary-hero overflow-hidden transition-all duration-500 hover:shadow-lg">
+      <section className="relative rounded-2xl bg-primary-hero overflow-hidden">
         <HeroPattern />
-        <div className="relative px-6 py-10 sm:px-8 sm:py-12">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-primary-on-hero sm:text-4xl animate-card-in">
+        <div className="relative px-5 py-7 sm:px-8 sm:py-10">
+          <h1 className="font-display text-3xl font-normal tracking-tight text-primary-on-hero sm:text-4xl">
             {hasAnyLogs ? 'Your impact grows.' : 'Track green habits.'}
           </h1>
-          <p className="mt-3 max-w-xl text-base text-white/90">
+          <p className="mt-3 max-w-xl text-base text-white">
             {hasAnyLogs
-              ? `You've saved ${bottles} bottles and avoided ~${co2Kg.toFixed(0)} kg CO₂. Keep it up.`
-              : 'Log daily habits like skipping plastic bottles and biking, see your environmental impact add up.'}
+              ? `You've saved ${bottles} ${bottles === 1 ? 'bottle' : 'bottles'} and avoided ~${co2Kg.toFixed(0)} kg CO₂. Keep it up.`
+              : 'Log a bike ride or a bottle saved and see how your impact adds up.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               to="/habits"
-              className="inline-flex items-center justify-center rounded-lg bg-primary-300 px-5 py-2.5 text-sm font-semibold text-primary-900 hover:bg-primary-200 transition-colors"
+              className="inline-flex items-center justify-center rounded-lg bg-primary-300 px-3 sm:px-5 py-2.5 text-sm font-semibold text-primary-900 hover:bg-primary-200 transition-colors"
             >
               {hasAnyLogs ? 'Log more' : 'Get started'}
             </Link>
             <Link
               to="/impact"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-300 bg-transparent px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-300 bg-transparent px-3 sm:px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
             >
               View impact
             </Link>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-primary-200">
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-primary-on-hero">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-400" size={16} /> No account needed
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-200" size={16} /> No account needed
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-400" size={16} /> Data stays on your device
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-200" size={16} /> Data stays on your device
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-400" size={16} /> Free forever
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-200" size={16} /> Free forever
             </li>
           </ul>
         </div>
       </section>
 
-      {!hasAnyLogs && (
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
-          <p className="text-sm text-slate-600">
-            Log your first habit below to see your impact grow.
-          </p>
-        </div>
-      )}
-
       <section>
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 className="text-sm font-medium text-slate-900">Today’s habits</h2>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Enter an amount (or leave blank for 1), then log or reduce it. Total for today is shown.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h2 className="font-display text-2xl text-slate-900">Today’s habits</h2>
           <Link
             to="/habits#quick-log"
             className="shrink-0 text-sm font-medium text-primary-700 hover:text-primary-800"
           >
             Customise
           </Link>
+          <p className="w-full text-sm text-slate-600">
+            Use + or − to adjust today’s total, or enter a custom amount.
+          </p>
         </div>
         {quickLogHabits.length > 0 ? (
           <div className="space-y-4">
@@ -143,7 +133,7 @@ export default function Dashboard() {
             })}
           </div>
         ) : (
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+          <div className="rounded-lg bg-white p-5 shadow-card">
             <p className="text-sm text-slate-600">
               Pick which habits to show here on the Habits page.
             </p>
@@ -158,15 +148,15 @@ export default function Dashboard() {
       </section>
 
       {/* Re-turn: under habits, subtle but clear */}
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card border-l-4 border-l-primary-500">
+      <section className="rounded-lg bg-white p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="text-base font-medium text-slate-900">Re-turn (Ireland DRS)</h3>
-            <p className="mt-1 text-sm text-slate-500">
-              Small 15c, large 25c. Returned at a shop or RVM with the Re-turn logo. <Link to="/return" className="text-primary-600 hover:underline">Full page</Link>
+            <p className="mt-1 text-sm text-slate-600">
+              Small 15c, large 25c. Returned at a shop or RVM with the Re-turn logo. <Link to="/return" className="text-primary-700 underline">Full page</Link>
             </p>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <label className="flex items-center gap-2">
               <span className="text-sm font-medium text-slate-600">Small</span>
               <input
@@ -204,19 +194,19 @@ export default function Dashboard() {
           </div>
         </div>
         {(reTurnTotals.containersReturned > 0 || reTurnSmall + reTurnLarge > 0) && (
-          <p className="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600">
+          <p className="mt-4 text-sm text-slate-600">
             €{(Number(reTurnTotals.moneyEuros) || 0).toFixed(2)} earned · {Math.max(0, Number(reTurnTotals.containersReturned) || 0)} containers · ~{(Number(reTurnTotals.weightKgEquivalent) || 0).toFixed(2)} kg diverted
           </p>
         )}
       </section>
 
       {streak > 0 && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card animate-card-in">
+        <section className="rounded-lg bg-white p-5 shadow-card animate-card-in">
           <div className="flex items-center gap-3">
-            <Flame className="h-10 w-10 text-orange-500 animate-streak-flame shrink-0" size={40} />
+            <Flame className="h-10 w-10 text-orange-500 shrink-0" size={40} />
             <div>
               <p className="text-2xl font-semibold text-slate-900 tabular-nums">{streak}</p>
-              <p className="text-sm text-slate-500">day streak</p>
+              <p className="text-sm text-slate-600">day streak</p>
             </div>
           </div>
         </section>
@@ -224,7 +214,7 @@ export default function Dashboard() {
 
       <section>
         <h2 className="text-sm font-medium text-slate-900">Your impact</h2>
-        <p className="mt-0.5 text-sm text-slate-500 mb-4">
+        <p className="mt-0.5 text-sm text-slate-600 mb-4">
           Cumulative impact from your logged habits.
         </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -247,7 +237,7 @@ export default function Dashboard() {
       </section>
 
       {/* Horizontal bar style (Customer.io campaign-style) */}
-      <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover">
+      <section className="rounded-lg bg-white p-6 shadow-card">
         <h3 className="text-sm font-medium text-slate-900 mb-4">Impact overview</h3>
         <div className="space-y-5">
           <ImpactBar
@@ -271,23 +261,23 @@ export default function Dashboard() {
       </section>
 
       <section className="grid gap-6 sm:grid-cols-2">
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+        <div className="rounded-lg bg-white p-6 shadow-card">
           <h3 className="flex items-center gap-2 text-sm font-medium text-slate-900">
             <Bottle className="h-4 w-4 text-primary-600" size={16} /> Bottles saved
           </h3>
           <BottleIllustration count={bottles} className="mt-4" />
-          <p className="mt-4 text-center text-sm text-slate-500">
+          <p className="mt-4 text-center text-sm text-slate-600">
             {bottles} plastic bottles kept out of landfills
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+        <div className="rounded-lg bg-white p-6 shadow-card">
           <h3 className="flex items-center gap-2 text-sm font-medium text-slate-900">
             <Leaf className="h-4 w-4 text-primary-600" size={16} /> Tree growth
           </h3>
           <div className="mt-4">
             <TreeIllustration progress={Math.min(1, trees)} />
           </div>
-          <p className="mt-4 text-center text-sm text-slate-500">
+          <p className="mt-4 text-center text-sm text-slate-600">
             ~{trees.toFixed(1)} trees worth of CO₂ avoided
           </p>
         </div>

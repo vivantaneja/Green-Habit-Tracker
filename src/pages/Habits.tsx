@@ -1,4 +1,3 @@
-import { Sparkles } from '../components/Icons'
 import { useHabitLogs } from '../hooks/useHabitLogs'
 import { useQuickLogHabits } from '../hooks/useQuickLogHabits'
 import { useDistanceUnit } from '../hooks/useDistanceUnit'
@@ -41,21 +40,14 @@ export default function Habits() {
         <h1 className="font-display text-2xl font-semibold text-slate-900 tracking-tight">
           Habits
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           Use quick +/− controls or a custom amount to adjust today’s total for every habit.
         </p>
       </div>
 
-      <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-card">
-        <Sparkles className="h-5 w-5 shrink-0 text-primary-500" size={20} />
-        <p className="text-sm text-slate-600">
-          Quick +/− updates today instantly. Use Custom amount for larger changes.
-        </p>
-      </div>
-
-      <section id="quick-log" className="rounded-lg border border-slate-200 bg-white p-5 shadow-card scroll-mt-6 transition-all duration-300 hover:shadow-card-hover">
+      <section id="quick-log" className="rounded-lg bg-white p-5 shadow-card scroll-mt-6">
         <h2 className="text-sm font-medium text-slate-900">Dashboard quick log</h2>
-        <p className="mt-0.5 text-sm text-slate-500 mb-4">
+        <p className="mt-0.5 text-sm text-slate-600 mb-4">
           Choose which habits appear in &quot;Today’s habits&quot; on the Dashboard.
           {quickLogIds.length > 0 && (
             <span className="block mt-1 text-slate-600">
@@ -70,7 +62,7 @@ export default function Habits() {
                 type="checkbox"
                 checked={isInQuickLog(habit.id)}
                 onChange={() => toggleQuickLog(habit.id)}
-                className="h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 focus:ring-offset-0"
+                className="h-4 w-4 rounded border-slate-300 text-primary-600"
               />
               <span className="text-sm text-slate-700">{habit.name}</span>
             </label>
@@ -94,7 +86,7 @@ export default function Habits() {
                 distanceUnit={distanceUnit}
               />
               {hasImpact && (
-                <p className="text-xs text-slate-500 pl-1">
+                <p className="text-xs text-slate-600 pl-1">
                   Total: {isDistanceHabit
                     ? `${formatDistanceNumber(Math.max(0, Number(impact?.count ?? 0)), distanceUnit)} ${distanceUnit === 'miles' ? 'mi' : 'km'}`
                     : (() => {

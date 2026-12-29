@@ -20,12 +20,12 @@ export default function Suggestions() {
           <Sparkles className="h-7 w-7 text-primary-600" size={28} />
           Request an option
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Suggest a new habit or feature for developers to review and add in future updates.
+        <p className="mt-1 text-sm text-slate-600">
+          Save ideas for new habits and features on this device.
         </p>
       </div>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+      <section className="rounded-lg bg-white p-5 shadow-card">
         <h2 className="text-sm font-medium text-slate-900 mb-3">Add suggestion</h2>
         <SuggestionForm onSubmit={addSuggestion} />
       </section>
@@ -38,7 +38,7 @@ export default function Suggestions() {
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="text-sm font-medium text-slate-500 hover:text-slate-700 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 rounded"
+                className="text-sm font-medium text-slate-600 hover:text-slate-700 underline rounded"
               >
                 Clear all
               </button>

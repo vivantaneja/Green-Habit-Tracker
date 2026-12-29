@@ -12,8 +12,8 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f5f3ef]">
-      <nav className="sticky top-0 z-10 bg-white border-b border-slate-200 shadow-sm">
+    <div className="min-h-svh flex flex-col">
+      <nav className="sticky top-0 z-10 bg-white shadow-card">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
           <NavLink
             to="/"
@@ -27,12 +27,12 @@ function App() {
           </NavLink>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -44,7 +44,7 @@ function App() {
             <NavLink
               to="/habits"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -56,7 +56,7 @@ function App() {
             <NavLink
               to="/impact"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -68,7 +68,7 @@ function App() {
             <NavLink
               to="/return"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -80,7 +80,7 @@ function App() {
             <NavLink
               to="/suggestions"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -92,7 +92,7 @@ function App() {
             <NavLink
               to="/settings"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -113,7 +113,8 @@ function App() {
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="inline-flex items-center justify-center rounded-full p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 md:hidden"
+            className="inline-flex items-center justify-center rounded-full p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
+            aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
             <span className="sr-only">{mobileOpen ? 'Close menu' : 'Open menu'}</span>
@@ -127,7 +128,7 @@ function App() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white">
+          <div className="lg:hidden border-t border-slate-200 bg-white max-h-[calc(100svh-3.5rem)] overflow-y-auto">
             <div className="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-1">
               <NavLink
                 to="/"
@@ -207,7 +208,7 @@ function App() {
           </div>
         )}
       </nav>
-      <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-8">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:px-6 sm:py-8">
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/habits" element={<Habits />} />
@@ -218,7 +219,7 @@ function App() {
         </Routes>
       </main>
       <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-center gap-6 text-sm">
+        <div className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-4 text-sm">
           <a
             href="https://github.com/vivantaneja"
             target="_blank"

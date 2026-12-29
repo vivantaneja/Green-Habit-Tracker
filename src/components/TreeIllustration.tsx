@@ -12,22 +12,16 @@ export function TreeIllustration({ progress, className = '' }: TreeIllustrationP
       <svg
         viewBox="0 0 80 120"
         className="max-h-32 w-auto"
+        opacity={opacity}
         aria-hidden
       >
-        <defs>
-          <linearGradient id="trunk" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#b0865a" />
-            <stop offset="100%" stopColor="#8b6914" />
-          </linearGradient>
-        </defs>
         {/* Trunk */}
         <rect
           x="34"
           y={100 - height * 0.3}
           width="12"
           height={height * 0.3}
-          fill="url(#trunk)"
-          opacity={opacity}
+          fill="#91633d"
         />
         {/* Foliage - scales with progress */}
         <ellipse
@@ -36,7 +30,6 @@ export function TreeIllustration({ progress, className = '' }: TreeIllustrationP
           rx={20 * (0.5 + progress * 0.5)}
           ry={35 * (0.5 + progress * 0.5)}
           fill="#059669"
-          opacity={opacity}
         />
         <ellipse
           cx="40"
@@ -44,7 +37,6 @@ export function TreeIllustration({ progress, className = '' }: TreeIllustrationP
           rx={18 * (0.5 + progress * 0.5)}
           ry={25 * (0.5 + progress * 0.5)}
           fill="#34d399"
-          opacity={opacity}
         />
       </svg>
     </div>

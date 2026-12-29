@@ -15,8 +15,8 @@ export function ImpactBar({ label, value, max, format = (n) => n.toString() }: I
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-primary-500 transition-all duration-500"
-          style={{ width: `${pct}%` }}
+          className="h-full origin-left rounded-full bg-primary-500 transition-transform duration-300"
+          style={{ transform: `scaleX(${pct / 100})` }}
         />
       </div>
     </div>

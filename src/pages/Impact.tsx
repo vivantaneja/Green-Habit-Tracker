@@ -49,7 +49,7 @@ const TIMELINES: { value: Timeline; label: string }[] = [
 
 export default function Impact() {
   const { logs } = useHabitLogs()
-  const { entries: reTurnEntries, totals: reTurnTotalsAll } = useReTurnLogs()
+  const { entries: reTurnEntries } = useReTurnLogs()
   const [distanceUnit] = useDistanceUnit()
   const [unitPrefs] = useUnitPreferences()
   const [timeline, setTimeline] = useState<Timeline>('all')
@@ -109,12 +109,12 @@ export default function Impact() {
         <h1 className="font-display text-2xl font-semibold text-slate-900 tracking-tight">
           Impact & Stats
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           View trends and impact over time. Filter by period to see daily reset or averages.
         </p>
       </div>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-card">
+      <section className="rounded-lg bg-white p-4 shadow-card">
         <h2 className="text-sm font-medium text-slate-900 mb-3">Time period</h2>
         <div className="flex flex-wrap gap-2">
           {TIMELINES.map(({ value, label }) => (
@@ -122,9 +122,10 @@ export default function Impact() {
               key={value}
               type="button"
               onClick={() => setTimeline(value)}
+              aria-pressed={timeline === value}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 timeline === value
-                  ? 'bg-primary-600 text-white'
+                  ? 'bg-primary-700 text-white'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -135,7 +136,7 @@ export default function Impact() {
       </section>
 
       {!hasAnyLogs && (
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+        <div className="rounded-lg bg-white p-5 shadow-card">
           <p className="text-sm text-slate-600">
             Log habits on the Dashboard or Habits page to see your impact here.
           </p>
@@ -161,14 +162,14 @@ export default function Impact() {
         <ImpactMetric
           value={Math.max(0, Number(streak ?? 0))}
           label="Day streak"
-          icon={<Flame className={`h-5 w-5 text-orange-500 ${streak > 0 ? 'animate-streak-flame' : ''}`} size={20} />}
+          icon={<Flame className="h-5 w-5 text-orange-500" size={20} />}
         />
       </section>
 
       {hasAnyLogs && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+        <section className="rounded-lg bg-white p-5 shadow-card">
           <h3 className="text-sm font-medium text-slate-900 mb-4">Daily average</h3>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-slate-600 mb-3">
             Average per day over the selected period{timeline === 'all' ? ' (all time)' : ''}.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,9 +212,9 @@ export default function Impact() {
       )}
 
       {Math.max(0, Number(reTurnTotals.containersReturned) || 0) > 0 && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+        <section className="rounded-lg bg-white p-5 shadow-card">
           <h3 className="text-sm font-medium text-slate-900 mb-4">Re-turn (Ireland DRS)</h3>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             <ImpactMetric
               value={`€${(Number(reTurnTotals.moneyEuros) || 0).toFixed(2)}`}
               label="Money earned"
@@ -233,7 +234,7 @@ export default function Impact() {
         </section>
       )}
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-card">
+      <section className="rounded-lg bg-white p-6 shadow-card">
         <h3 className="text-sm font-medium text-slate-900 mb-4">Impact overview</h3>
         <div className="space-y-5">
           <ImpactBar
@@ -256,17 +257,18 @@ export default function Impact() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
-        <div className="mb-4 flex items-center justify-between">
+      <section className="rounded-lg bg-white p-5 shadow-card">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-medium text-slate-900">Habits over time</h2>
           {timeline === 'all' && (
             <div className="flex gap-1">
               <button
                 type="button"
                 onClick={() => setDaysRange(7)}
+                aria-pressed={daysRange === 7}
                 className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   daysRange === 7
-                    ? 'bg-primary-600 text-white'
+                    ? 'bg-primary-700 text-white'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -275,9 +277,10 @@ export default function Impact() {
               <button
                 type="button"
                 onClick={() => setDaysRange(30)}
+                aria-pressed={daysRange === 30}
                 className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   daysRange === 30
-                    ? 'bg-primary-600 text-white'
+                    ? 'bg-primary-700 text-white'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -289,14 +292,14 @@ export default function Impact() {
         <StreakChart data={chartData} />
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card">
+      <section className="rounded-lg bg-white p-5 shadow-card">
         <h2 className="mb-4 text-sm font-medium text-slate-900">Completions per day</h2>
         <ProgressChart data={chartData} label="Habits logged" />
       </section>
 
       <section>
         <h2 className="mb-1 text-sm font-medium text-slate-900">What you&apos;ve saved by habit</h2>
-        <p className="mb-4 text-xs text-slate-500">
+        <p className="mb-4 text-xs text-slate-600">
           Count of each action and the impact for the selected period.
         </p>
         <ul className="space-y-3">
@@ -304,7 +307,6 @@ export default function Impact() {
             const byHabit = totals.byHabit[habit.id]
             const count = Math.max(0, Number(byHabit?.count ?? 0))
             if (count === 0) return null
-            const habitBottles = Math.max(0, Number(byHabit?.bottles ?? 0))
             const habitCo2 = Math.max(0, Number(byHabit?.co2Kg ?? 0))
             const display = getHabitDisplayMeasurement(
               habit.id,
@@ -316,7 +318,7 @@ export default function Impact() {
             return (
               <li
                 key={habit.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white px-4 py-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-white px-4 py-4 shadow-card"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
@@ -327,10 +329,10 @@ export default function Impact() {
                 <div className="flex flex-wrap items-center gap-4">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-2xl font-semibold tabular-nums text-slate-900">{display.valueLabel}</span>
-                    <span className="text-sm text-slate-500">{display.unit}</span>
+                    <span className="text-sm text-slate-600">{display.unit}</span>
                   </div>
                   {habitCo2 > 0 && (
-                    <span className="text-sm text-slate-500">~{habitCo2.toFixed(1)} kg CO₂ avoided</span>
+                    <span className="text-sm text-slate-600">~{habitCo2.toFixed(1)} kg CO₂ avoided</span>
                   )}
                 </div>
               </li>
@@ -339,8 +341,8 @@ export default function Impact() {
         </ul>
       </section>
 
-      <section className="grid gap-6 sm:grid-cols-3">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+      <section className="grid gap-6 md:grid-cols-3">
+        <div className="rounded-lg bg-white p-5 shadow-card">
           <h3 className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-900">
             <Bottle className="h-4 w-4 text-primary-600" size={16} /> Bottles
           </h3>
@@ -349,7 +351,7 @@ export default function Impact() {
             <span className="font-semibold tabular-nums">{bottles}</span> bottles saved
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+        <div className="rounded-lg bg-white p-5 shadow-card">
           <h3 className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-900">
             <Leaf className="h-4 w-4 text-primary-600" size={16} /> Tree
           </h3>
@@ -358,7 +360,7 @@ export default function Impact() {
             <span className="font-semibold tabular-nums">{trees.toFixed(2)}</span> trees equivalent
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
+        <div className="rounded-lg bg-white p-5 shadow-card">
           <h3 className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-900">
             <Bike className="h-4 w-4 text-primary-600" size={16} /> {distanceUnit === 'miles' ? 'mi' : 'km'} biked or walked
           </h3>
@@ -366,9 +368,9 @@ export default function Impact() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-card border-l-4 border-l-red-200">
+      <section className="rounded-lg bg-white p-5 shadow-card">
         <h2 className="text-sm font-medium text-slate-900 mb-2">Reset data</h2>
-        <p className="text-sm text-slate-500 mb-4">
+        <p className="text-sm text-slate-600 mb-4">
           Permanently delete all habit logs, Re-turn entries, quick-log choices, and suggestions from this device. This cannot be undone.
         </p>
         <button
@@ -379,9 +381,9 @@ export default function Impact() {
               window.location.reload()
             }
           }}
-          className="rounded-lg border-2 border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"
+          className="rounded-lg border-2 border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 transition-colors"
         >
-          Reset all data
+          Delete all data
         </button>
       </section>
     </div>

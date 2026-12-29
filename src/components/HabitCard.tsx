@@ -44,6 +44,7 @@ export function HabitCard({
     ? { ...unitPrefs, distance: distanceUnit }
     : unitPrefs
   const display = getHabitDisplayMeasurement(habit.id, count, effectivePrefs, habit.unit)
+  const singleUnit = display.shortUnit.replace(/s$/, '')
   const [addInput, setAddInput] = useState('')
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false)
 
@@ -80,8 +81,8 @@ export function HabitCard({
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
-      <div className="min-w-0 space-y-4">
+    <div className="rounded-lg bg-white p-4 sm:p-5 shadow-card">
+      <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
             {(() => {
@@ -90,47 +91,40 @@ export function HabitCard({
             })()}
           </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-slate-900 truncate">{habit.name}</h3>
-            <p className="text-sm text-slate-500 mt-0.5 truncate">{display.unit}</p>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              Today
-            </p>
-            <p className="mt-0.5 tabular-nums text-slate-900">
-              <span className="text-2xl font-bold">
+            <h3 className="font-semibold text-slate-900">{habit.name}</h3>
+            <p className="mt-1 text-sm tabular-nums text-slate-600" aria-live="polite">
+              Today <span className="text-base font-semibold text-slate-900">
                 {display.valueLabel}
               </span>{' '}
-              <span className="text-base font-medium text-slate-600">{display.unit}</span>
+              <span className="font-medium text-slate-600">{display.value === 1 ? display.unit.replace(display.shortUnit, singleUnit) : display.unit}</span>
             </p>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
-          <p className="text-sm font-medium text-slate-600">Quick adjust</p>
-          <div className="inline-flex items-center overflow-hidden rounded-lg border border-slate-300 bg-white">
-            <button
-              type="button"
-              onClick={handleQuickReduce}
-              className="h-11 w-11 bg-slate-50 text-lg font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset"
-              aria-label="Decrease by one"
-              title="Decrease by one"
-            >
-              -
-            </button>
-            <div className="min-w-[5.5rem] px-3 text-center text-xs font-medium uppercase tracking-wide text-slate-500">
-              1 {display.shortUnit}
-            </div>
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className="h-11 w-11 bg-primary-600 text-lg font-semibold text-white transition-colors hover:bg-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset"
-              aria-label="Increase by one"
-              title="Increase by one"
-            >
-              +
-            </button>
+        <div className="stepper flex items-center justify-between overflow-hidden rounded-lg border border-slate-300 bg-white">
+          <button
+            type="button"
+            onClick={handleQuickReduce}
+            className="h-11 w-11 bg-slate-50 text-lg font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+            aria-label={`Decrease ${habit.name} by one`}
+            title="Decrease by one"
+          >
+            −
+          </button>
+          <div className="min-w-[5.5rem] px-3 text-center text-xs font-medium uppercase tracking-wide text-slate-600">
+            1 {singleUnit}
           </div>
+          <button
+            type="button"
+            onClick={handleQuickAdd}
+            className="h-11 w-11 bg-primary-700 text-lg font-semibold text-white transition-colors hover:bg-primary-800"
+            aria-label={`Increase ${habit.name} by one`}
+            title="Increase by one"
+          >
+            +
+          </button>
         </div>
 
-        <div className="border-t border-slate-100 pt-3">
+        <div className="sm:col-span-2">
           <button
             type="button"
             onClick={() => setIsAdvancedOpen((open) => !open)}
@@ -146,14 +140,14 @@ export function HabitCard({
                 type="number"
                 min={0}
                 step={display.inputStep}
-                className="h-11 w-24 rounded-lg border-2 border-slate-300 px-3 py-0 text-sm tabular-nums focus:border-primary-500 focus:ring-2 focus:ring-primary-200 focus:outline-none"
+                className="h-11 w-24 rounded-lg border-2 border-slate-300 px-3 py-0 text-base tabular-nums focus:border-primary-500"
                 value={addInput}
                 placeholder="1"
                 onChange={(e) => setAddInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleCustomAdd())}
                 aria-label={`Custom amount in ${display.shortUnit}`}
               />
-              <span className="text-sm text-slate-500">{display.shortUnit}</span>
+              <span className="text-sm text-slate-600">{display.shortUnit}</span>
               <button
                 type="button"
                 onClick={handleCustomReduce}
@@ -164,7 +158,7 @@ export function HabitCard({
               <button
                 type="button"
                 onClick={handleCustomAdd}
-                className="h-11 min-w-20 rounded-lg bg-primary-600 px-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+                className="h-11 min-w-20 rounded-lg bg-primary-700 px-3 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
               >
                 Apply +
               </button>

@@ -2,65 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-padding-block-start: 4.5rem;
+  accent-color: theme('colors.primary.700');
+}
+
 body {
-  background-color: #f5f3ef;
-  @apply text-slate-900 antialiased;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  @apply bg-canvas text-slate-900 antialiased font-sans;
+  overflow-wrap: anywhere;
 }
 
-/* Keyboard focus visible for accessibility */
+button, a.inline-flex, nav a {
+  white-space: nowrap;
+}
+
+code, kbd, pre, samp {
+  font-variant-numeric: slashed-zero;
+}
+
 :focus-visible {
-  outline: 2px solid #059669;
-  outline-offset: 2px;
+  outline: 2px solid theme('colors.primary.700');
+  outline-offset: 3px;
 }
 
-/* Immigrant Lens–style keyframes */
-@keyframes streak-flame {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  50% { transform: scale(1.08); filter: brightness(1.2); }
+.bg-primary-hero :focus-visible {
+  outline-color: white;
 }
 
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.stepper button:focus-visible {
+  outline-offset: -4px;
 }
 
-@keyframes bar-fill {
-  from { width: 0 !important; }
+.stepper button:last-child:focus-visible {
+  outline-color: white;
+}
+
+::selection {
+  color: theme('colors.primary.900');
+  background: theme('colors.primary.200');
 }
 
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(6px);
   }
 }
 
-@keyframes hero-glow {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .animate-card-in {
+    animation: card-in 220ms ease-out;
+  }
 }
 
-.animate-streak-flame {
-  animation: streak-flame 1.5s ease-in-out infinite;
-}
-
-.animate-float-soft {
-  animation: float-soft 3s ease-in-out infinite;
-}
-
-.animate-bar-fill {
-  animation: bar-fill 0.8s ease-out forwards;
-}
-
-.animate-card-in {
-  animation: card-in 0.4s ease-out forwards;
-}
-
-.animate-hero-glow {
-  animation: hero-glow 3s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
 }

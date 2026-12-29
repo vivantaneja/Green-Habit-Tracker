@@ -32,23 +32,24 @@ export function ProgressChart({
     <div className="h-48 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 10 }}
+            tick={{ fontSize: 12, fontWeight: 500 }}
             tickFormatter={(v) => {
               const d = chartData.find((x) => x.label === v)?.date
               return d ? formatShortDate(d) : v
             }}
           />
-          <YAxis allowDecimals={false} width={24} tick={{ fontSize: 10 }} />
-          <Tooltip
+          <YAxis allowDecimals={false} width={24} tick={{ fontSize: 12, fontWeight: 500 }} />
+          <Tooltip isAnimationActive={false}
             formatter={(value: number) => [value, label]}
             labelFormatter={(_, payload) =>
               payload?.[0] ? formatShortDate(payload[0].payload.date) : ''
             }
           />
           <Line
+            isAnimationActive={false}
             type="monotone"
             dataKey={dataKey}
             stroke="#059669"

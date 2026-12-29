@@ -31,13 +31,13 @@ export default function ReTurn() {
       <section className="relative rounded-2xl bg-primary-hero overflow-hidden">
         <HeroPattern />
         <div className="relative px-6 py-10 sm:px-8 sm:py-12">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-primary-on-hero sm:text-4xl">
+          <h1 className="font-display text-3xl font-normal tracking-tight text-primary-on-hero sm:text-4xl">
             Re-turn
           </h1>
-          <p className="mt-3 max-w-xl text-base text-white/90">
+          <p className="mt-3 max-w-xl text-base text-white">
             Ireland’s deposit return scheme. Log bottles and cans you return, track your refund and impact.
           </p>
-          <p className="mt-2 text-base text-primary-200">
+          <p className="mt-2 text-base text-primary-on-hero">
             Small: 150ml–500ml (15c) · Large: 500ml–3L (25c)
           </p>
           <Link
@@ -52,10 +52,10 @@ export default function ReTurn() {
       {/* Today's log */}
       <section className="rounded-xl border-2 border-primary-200 bg-white p-8 shadow-card">
         <h2 className="text-xl font-semibold text-slate-900">Log today’s returns</h2>
-        <p className="mt-1 text-base text-slate-500 mb-2">
+        <p className="mt-1 text-base text-slate-600 mb-2">
           How many containers did you return today?
         </p>
-        <p className="text-sm text-slate-500 mb-6">
+        <p className="text-sm text-slate-600 mb-6">
           Returned at a shop or RVM with the Re-turn logo.
         </p>
         <div className="flex flex-wrap items-center gap-8">
@@ -65,7 +65,7 @@ export default function ReTurn() {
               type="number"
               min={0}
               step={1}
-              className="w-28 rounded-lg border-2 border-slate-300 px-5 py-4 text-xl tabular-nums focus:border-primary-500 focus:ring-2 focus:ring-primary-200 focus:outline-none"
+              className="w-28 rounded-lg border-2 border-slate-300 px-5 py-4 text-xl tabular-nums focus:border-primary-500"
               value={reTurnSmallStr}
               onChange={(e) => setReTurnSmallStr(e.target.value)}
               onBlur={() => {
@@ -75,7 +75,7 @@ export default function ReTurn() {
                 upsertEntry(today, v, largeVal)
               }}
             />
-            <span className="text-sm text-slate-500">15c each</span>
+            <span className="text-sm text-slate-600">15c each</span>
           </label>
           <label className="flex flex-col gap-2">
             <span className="text-base font-medium text-slate-700">Large (500ml–3L)</span>
@@ -83,7 +83,7 @@ export default function ReTurn() {
               type="number"
               min={0}
               step={1}
-              className="w-28 rounded-lg border-2 border-slate-300 px-5 py-4 text-xl tabular-nums focus:border-primary-500 focus:ring-2 focus:ring-primary-200 focus:outline-none"
+              className="w-28 rounded-lg border-2 border-slate-300 px-5 py-4 text-xl tabular-nums focus:border-primary-500"
               value={reTurnLargeStr}
               onChange={(e) => setReTurnLargeStr(e.target.value)}
               onBlur={() => {
@@ -93,7 +93,7 @@ export default function ReTurn() {
                 upsertEntry(today, smallVal, v)
               }}
             />
-            <span className="text-sm text-slate-500">25c each</span>
+            <span className="text-sm text-slate-600">25c each</span>
           </label>
         </div>
       </section>
@@ -101,28 +101,22 @@ export default function ReTurn() {
       {/* Stats – always visible */}
       <section>
         <h2 className="text-base font-medium text-slate-900 mb-5">Your Re-turn impact</h2>
-        <div className="grid gap-5 sm:grid-cols-3">
-          <div className="rounded-xl border-2 border-primary-100 bg-primary-50/50 p-6 shadow-card">
-            <ImpactMetric
-              value={`€${moneyEuros.toFixed(2)}`}
-              label="Refund earned"
-              icon={<CircleDollar className="h-8 w-8 text-primary-600" size={32} />}
-            />
-          </div>
-          <div className="rounded-xl border-2 border-primary-100 bg-primary-50/50 p-6 shadow-card">
-            <ImpactMetric
-              value={containersReturned}
-              label="Containers returned"
-              icon={<Bottle className="h-8 w-8 text-primary-600" size={32} />}
-            />
-          </div>
-          <div className="rounded-xl border-2 border-primary-100 bg-primary-50/50 p-6 shadow-card">
-            <ImpactMetric
-              value={`~${weightKg.toFixed(2)} kg`}
-              label="Plastic diverted"
-              icon={<Leaf className="h-8 w-8 text-primary-600" size={32} />}
-            />
-          </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          <ImpactMetric
+            value={`€${moneyEuros.toFixed(2)}`}
+            label="Refund earned"
+            icon={<CircleDollar className="h-8 w-8 text-primary-600" size={32} />}
+          />
+          <ImpactMetric
+            value={containersReturned}
+            label="Containers returned"
+            icon={<Bottle className="h-8 w-8 text-primary-600" size={32} />}
+          />
+          <ImpactMetric
+            value={`~${weightKg.toFixed(2)} kg`}
+            label="Plastic diverted"
+            icon={<Leaf className="h-8 w-8 text-primary-600" size={32} />}
+          />
         </div>
       </section>
     </div>
