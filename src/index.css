@@ -12,7 +12,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-button, a.inline-flex, nav a {
+button, a.inline-flex, nav a:not(.min-w-0) {
   white-space: nowrap;
 }
 
@@ -61,3 +61,5 @@ code, kbd, pre, samp {
     animation: none !important;
   }
 }
+
+#main-content:focus-visible { outline-offset: -3px; }
